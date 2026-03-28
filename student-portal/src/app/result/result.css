@@ -1,0 +1,21 @@
+.marks-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.marks-table th {
+  background: #2a5298;
+  color: white;
+  padding: 12px;
+}
+
+.marks-table td {
+  padding: 12px;
+  border-bottom: 1px solid #ddd;
+  text-align: center;
+}
+
+.marks-table tr:hover {
+  background: #f1f1f1;
+}

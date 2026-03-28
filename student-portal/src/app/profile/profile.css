@@ -1,0 +1,102 @@
+.profile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+.profile-card {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.profile-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #667eea, #764ba2);
+}
+
+.profile-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 30px 60px rgba(0,0,0,0.15);
+}
+
+.profile-card.personal::before { background: linear-gradient(90deg, #667eea, #764ba2); }
+.profile-card.academics::before { background: linear-gradient(90deg, #f093fb, #f5576c); }
+.profile-card.skills::before { background: linear-gradient(90deg, #4facfe, #00f2fe); }
+.profile-card.achievements::before { background: linear-gradient(90deg, #43e97b, #38f9d7); }
+
+.profile-card h3 {
+  margin: 0 0 1.5rem 0;
+  color: #2c3e50;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.info-item {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.label {
+  font-weight: 600;
+  color: #495057;
+  opacity: 0.8;
+}
+
+.value {
+  font-weight: 500;
+  color: #2c3e50;
+}
+
+.skill-tag, .achievement-item {
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+  padding: 0.75rem 1.25rem;
+  margin: 0.5rem 0;
+  border-radius: 25px;
+  border-left: 4px solid #667eea;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.skill-tag:hover, .achievement-item:hover {
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.2), rgba(118, 75, 162, 0.2));
+  transform: translateX(5px);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .profile-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin: 1rem auto;
+  }
+  
+  .profile-card {
+    padding: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .info-item {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+}
+

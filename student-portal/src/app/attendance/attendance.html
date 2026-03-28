@@ -1,0 +1,51 @@
+<app-header></app-header>
+
+<div class="attendance-container">
+  <div class="header-section">
+    <h2>📋 Attendance Overview</h2>
+  <div class="overall-stats">
+      <div class="stat-card">
+        <h3>{{ overallPercentage() }}%</h3>
+        <p>Overall Attendance</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="filters-section">
+    <select [(ngModel)]="selectedFilter" class="filter-select">
+      <option *ngFor="let filter of filters" [value]="filter">{{ filter }}</option>
+    </select>
+  </div>
+
+  <div class="attendance-table">
+    <table>
+      <thead>
+        <tr>
+          <th>Subject</th>
+          <th>Status</th>
+          <th>Total Classes</th>
+          <th>Attended</th>
+          <th>Percentage</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let record of filteredRecords()">
+          <td>{{ record.subject }}</td>
+          <td>
+            <span class="status-badge" [style.background-color]="getStatusColor(record.status)">
+              {{ record.status }}
+            </span>
+          </td>
+          <td>{{ record.totalClasses }}</td>
+          <td>{{ record.attended }}</td>
+          <td>{{ record.percentage }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="empty-state" *ngIf="filteredRecords().length === 0">
+    <p>No attendance records match the selected filter 📭</p>
+  </div>
+</div>
+

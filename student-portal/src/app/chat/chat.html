@@ -1,0 +1,92 @@
+<div class="chat-container [@fadeIn]">
+
+  <!-- Header -->
+  <div class="chat-header">
+    <h2>Student Messenger</h2>
+    <div class="new-msg-badge" *ngIf="newMsgCount() > 0">
+      {{ newMsgCount() }}
+    </div>
+    <a routerLink="/dashboard" class="back-btn">Back</a>
+  </div>
+
+  <div class="chat-main">
+    <!-- Rooms Sidebar -->
+    <div class="rooms-sidebar">
+      <h3>Chat Rooms</h3>
+      <input type="text" class="search-rooms" placeholder="Search rooms..." />
+      
+      <div class="rooms-list [@roomList]">
+        <div 
+          class="room-item" 
+          *ngFor="let room of rooms()"
+          [class.active]="currentRoomId() === room.id"
+          (click)="onRoomSelect(room)"
+          [@roomList]
+        >
+          <div class="room-avatar">{{ room.avatar }}</div>
+          <div class="room-info">
+            <h4>{{ room.name }}</h4>
+            <p>{{ room.lastMsg }}</p>
+          </div>
+          <div class="room-badge" *ngIf="room.unread > 0">
+            {{ room.unread }}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Messages Area -->
+    <div class="messages-area">
+      <div class="room-title" *ngIf="selectedRoom">
+        #{{ selectedRoom.name }}
+      </div>
+
+      <!-- Search Messages -->
+      <div class="search-messages">
+        <input 
+          type="text" 
+          [(ngModel)]="searchQuery"
+          (input)="onSearch($event)"
+          placeholder="Search messages..."
+        />
+      </div>
+
+      <!-- Messages List -->
+      <div class="messages-list" *ngIf="filteredMessages().length > 0; else noMessages">
+        <div 
+          class="message" 
+          *ngFor="let msg of filteredMessages(); trackBy: trackByFn"
+          [@messageAnimation]
+          [class.me]="msg.me"
+        >
+          <div class="msg-avatar">{{ msg.avatar }}</div>
+          <div class="msg-bubble">
+            <div class="msg-text">{{ msg.text }}</div>
+            <div class="msg-time">{{ msg.timestamp }}</div>
+          </div>
+        </div>
+      </div>
+
+      <ng-template #noMessages>
+        <div class="no-messages">
+          <p>No messages yet{{ searchQuery() ? ' matching search' : '' }}</p>
+          <p *ngIf="!searchQuery()">Select a room to start chatting!</p>
+        </div>
+      </ng-template>
+    </div>
+  </div>
+
+  <!-- Message Input -->
+  <div class="message-input">
+    <textarea 
+      [(ngModel)]="newMessage" 
+      (keyup.enter)="sendMessage()"
+      placeholder="Type a message... (Enter to send)"
+      rows="1"
+    ></textarea>
+    <button (click)="sendMessage()" [disabled]="!newMessage().trim()">
+      Send
+    </button>
+  </div>
+
+</div>

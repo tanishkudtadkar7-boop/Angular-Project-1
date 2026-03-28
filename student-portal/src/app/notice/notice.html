@@ -1,0 +1,36 @@
+<app-header></app-header>
+
+<div class="container">
+  <h2>📢 Latest Notices & Events</h2>
+  <p class="notice-subtitle">Stay updated with campus events and announcements</p>
+
+  <div class="notices-grid">
+    <div class="notice-card animate-slide-up" *ngFor="let notice of notices" [@cardAnimation]>
+      <h3>{{ notice.title }}</h3>
+      <p class="notice-date">{{ notice.date }}</p>
+      <p>{{ notice.description }}</p>
+      <button class="btn participate-btn" (click)="noticeService.openForm(); regNoticeId = notice.id">
+        {{ notice.registered ? '✅ Registered' : '✨ Participate' }}
+      </button>
+    </div>
+  </div>
+
+  <!-- Registration Modal -->
+  <div class="modal" *ngIf="showModal">
+    <div class="modal-content glass-card">
+      <h3>🎉 Event Registration</h3>
+      <form (ngSubmit)="registerEvent(regNoticeId)">
+        <input type="text" [(ngModel)]="regName" placeholder="Your Name *" name="name" class="input-field" required>
+        <input type="text" [(ngModel)]="regCourse" placeholder="Your Course *" name="course" class="input-field" required>
+        <div class="modal-buttons">
+          <button type="submit" class="btn success-btn">Register Now</button>
+          <button type="button" class="btn" (click)="noticeService.closeForm()">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+
+
+  

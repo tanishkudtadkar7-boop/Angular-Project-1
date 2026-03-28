@@ -1,0 +1,22 @@
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 25px;
+  margin-top: 30px;
+}
+
+.dashboard-card {
+  padding: 25px;
+  border-radius: 15px;
+  background: white;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+  cursor: pointer;
+  transition: 0.3s;
+  text-align: center;
+}
+
+.dashboard-card:hover {
+  transform: translateY(-8px);
+  background: linear-gradient(135deg, #1e3c72, #2a5298);
+  color: white;
+}
